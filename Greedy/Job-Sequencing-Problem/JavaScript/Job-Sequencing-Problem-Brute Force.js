@@ -1,25 +1,44 @@
 
 /*
- * Problem: Shortest Job First (SJF)
- * Approach: Optimal - Greedy + Sorting
+ * Problem: Job Sequencing Problem
+ * Approach: Brute Force - Greedy + Slot Allocation
  *
- * Time Complexity: O(n log n)
- * Space Complexity: O(1) auxiliary space, excluding sorting
+ * Time Complexity: O(n log n + n * D)
+ * Space Complexity: O(n + D)
  */
 
 class Solution {
-    solve(bt) {
-        bt.sort((a, b) => a - b);
+    jobSequencing(deadline, profit) {
+        let n = deadline.length;
 
-        let n = bt.length;
-        let wtTime = 0;
-        let time = 0;
+        let jobs = deadline.map((d, i) => [d, profit[i]]);
 
-        for (let b of bt) {
-            wtTime += time;
-            time += b;
+        jobs.sort((a, b) => b[1] - a[1]);
+
+        let totalProfit = 0;
+        let count = 0;
+
+        let maxDeadline = 0;
+
+        for (let d of deadline) {
+            maxDeadline = Math.max(maxDeadline, d);
         }
 
-        return Math.floor(wtTime / n);
+        let days = new Array(maxDeadline + 1).fill(-1);
+
+        for (let i = 0; i < n; i++) {
+
+            for (let j = jobs[i][0]; j > 0; j--) {
+
+                if (days[j] === -1) {
+                    days[j] = i;
+                    count++;
+                    totalProfit += jobs[i][1];
+                    break;
+                }
+            }
+        }
+
+        return [count, totalProfit];
     }
 }

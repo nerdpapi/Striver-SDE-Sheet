@@ -1,24 +1,36 @@
 
 /*
- * Problem: 55. Jump Game
- * Approach: Optimal - Greedy + Maximum Reachability
+ * Problem: Maximum Meetings in One Room
+ * Approach: Optimal - Greedy + Sorting by Finish Time
  *
- * Time Complexity: O(n)
- * Space Complexity: O(1)
+ * Time Complexity: O(n log n)
+ * Space Complexity: O(n)
  */
 
-var canJump = function(nums) {
-    let n = nums.length;
-    let maxIdx = 0;
+class Solution {
+    maxMeetings(s, f) {
+        let meetings = [];
 
-    for (let i = 0; i < n; i++) {
-
-        if (maxIdx < i) {
-            return false;
+        for (let i = 0; i < s.length; i++) {
+            meetings.push([s[i], f[i], i + 1]);
         }
 
-        maxIdx = Math.max(maxIdx, nums[i] + i);
-    }
+        meetings.sort((a, b) => a[1] - b[1]);
 
-    return true;
-};
+        let cnt = 1;
+        let lastEndTime = meetings[0][1];
+        let n = meetings.length;
+
+        let ds = [meetings[0][2]];
+
+        for (let i = 1; i < n; i++) {
+            if (meetings[i][0] > lastEndTime) {
+                cnt++;
+                lastEndTime = meetings[i][1];
+                ds.push(meetings[i][2]);
+            }
+        }
+
+        return ds.sort((a, b) => a - b);
+    }
+}

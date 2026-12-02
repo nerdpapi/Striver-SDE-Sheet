@@ -1,26 +1,29 @@
 
 /*
- * Problem: 455. Assign Cookies
- * Approach: Optimal - Sorting + Greedy + Two Pointers
+ * Problem: Minimum Platforms
+ * Approach: Brute Force - Count Overlapping Trains
  *
- * Time Complexity: O(n log n + m log m)
- * Space Complexity: O(1) auxiliary space, excluding sorting
+ * Time Complexity: O(n²)
+ * Space Complexity: O(1)
  */
 
-var findContentChildren = function(g, s) {
-    g.sort((a, b) => a - b);
-    s.sort((a, b) => a - b);
+class Solution {
+    minPlatform(arr, dep) {
+        let maxCnt = 0;
+        let n = arr.length;
 
-    let left = 0;
-    let right = 0;
+        for (let i = 0; i < n; i++) {
+            let cnt = 0;
 
-    while (left < s.length && right < g.length) {
-        if (s[left] >= g[right]) {
-            right++;
+            for (let j = 0; j < n; j++) {
+                if (arr[j] <= arr[i] && arr[i] <= dep[j]) {
+                    cnt++;
+                }
+            }
+
+            maxCnt = Math.max(maxCnt, cnt);
         }
 
-        left++;
+        return maxCnt;
     }
-
-    return right;
-};
+}

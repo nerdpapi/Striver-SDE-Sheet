@@ -1,26 +1,34 @@
 
 """
 *
-* Problem: 455. Assign Cookies
-* Approach: Optimal - Sorting + Greedy + Two Pointers
+* Problem: Minimum Platforms
+* Approach: Optimal - Greedy + Sorting + Two Pointers
 *
-* Time Complexity: O(n log n + m log m)
-* Space Complexity: O(1) auxiliary space, excluding sorting
+* Time Complexity: O(n log n)
+* Space Complexity: O(1) excluding sorting
 *
 """
 
 class Solution:
-    def findContentChildren(self, g: list[int], s: list[int]) -> int:
-        g.sort()
-        s.sort()
+    def minPlatform(self, arr: list[int], dep: list[int]) -> int:
+        n = len(arr)
 
-        left = 0
-        right = 0
+        arr.sort()
+        dep.sort()
 
-        while left < len(s) and right < len(g):
-            if s[left] >= g[right]:
-                right += 1
+        i = 0
+        j = 0
+        cnt = 0
+        maxCnt = 0
 
-            left += 1
+        while i < n:
+            if arr[i] <= dep[j]:
+                cnt += 1
+                i += 1
+            else:
+                cnt -= 1
+                j += 1
 
-        return right
+            maxCnt = max(maxCnt, cnt)
+
+        return maxCnt

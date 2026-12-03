@@ -1,42 +1,49 @@
 
 /*
- * Problem: 45. Jump Game II
- * Approach: Better - Recursion + 2D Memoization
+ * Problem: 678. Valid Parenthesis String
+ * Approach: Better - Recursion + DP Memoization
  *
- * Time Complexity: O(n^3)
- * Space Complexity: O(n^2) + O(n) recursion stack
+ * Time Complexity: O(n^2)
+ * Space Complexity: O(n^2)
  */
 
-var jump = function(nums) {
-    let n = nums.length;
+var checkValidString = function(s) {
+    let n = s.length;
 
     let dp = Array.from(
         { length: n },
-        () => new Array(n).fill(-1)
+        () => new Array(n + 1).fill(-1)
     );
 
-    function jumps(index, jump) {
-        if (index >= n - 1) {
-            return jump;
+    function solve(idx, cnt) {
+        if (cnt < 0) {
+            return false;
         }
 
-        if (dp[index][jump] !== -1) {
-            return dp[index][jump];
+        if (idx === n) {
+            return cnt === 0;
         }
 
-        let minJump = Infinity;
+        if (dp[idx][cnt] !== -1) {
+            return dp[idx][cnt];
+        }
 
-        for (let i = 1; i <= nums[index]; i++) {
-            minJump = Math.min(
-                minJump,
-                jumps(index + i, jump + 1)
+        if (s[idx] === '(') {
+            dp[idx][cnt] = solve(idx + 1, cnt + 1);
+
+        } else if (s[idx] === ')') {
+            dp[idx][cnt] = solve(idx + 1, cnt - 1);
+
+        } else {
+            dp[idx][cnt] = (
+                solve(idx + 1, cnt + 1) ||
+                solve(idx + 1, cnt - 1) ||
+                solve(idx + 1, cnt)
             );
         }
 
-        dp[index][jump] = minJump;
-
-        return dp[index][jump];
+        return dp[idx][cnt];
     }
 
-    return jumps(0, 0);
+    return solve(0, 0);
 };

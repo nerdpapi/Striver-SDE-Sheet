@@ -1,31 +1,38 @@
 
 /*
- * Problem: 45. Jump Game II
- * Approach: Brute Force - Recursion
+ * Problem: 678. Valid Parenthesis String
+ * Approach: Brute Force - Recursion + Backtracking
  *
- * Time Complexity: O(2^n)
+ * Time Complexity: O(3^n)
  * Space Complexity: O(n)
  */
 
-var jump = function(nums) {
-    let n = nums.length;
+var checkValidString = function(s) {
+    let n = s.length;
 
-    function jumps(index, jump) {
-        if (index >= n - 1) {
-            return jump;
+    function solve(idx, cnt) {
+        if (cnt < 0) {
+            return false;
         }
 
-        let minJump = Infinity;
-
-        for (let i = 1; i <= nums[index]; i++) {
-            minJump = Math.min(
-                minJump,
-                jumps(index + i, jump + 1)
-            );
+        if (idx === n) {
+            return cnt === 0;
         }
 
-        return minJump;
+        if (s[idx] === '(') {
+            return solve(idx + 1, cnt + 1);
+        }
+
+        if (s[idx] === ')') {
+            return solve(idx + 1, cnt - 1);
+        }
+
+        return (
+            solve(idx + 1, cnt + 1) ||
+            solve(idx + 1, cnt - 1) ||
+            solve(idx + 1, cnt)
+        );
     }
 
-    return jumps(0, 0);
+    return solve(0, 0);
 };

@@ -1,37 +1,43 @@
 
 """
 *
-* Problem: 45. Jump Game II
-* Approach: Better - Recursion + 2D Memoization
+* Problem: 678. Valid Parenthesis String
+* Approach: Better - Recursion + DP Memoization
 *
-* Time Complexity: O(n^3)
-* Space Complexity: O(n^2) + O(n) recursion stack
+* Time Complexity: O(n^2)
+* Space Complexity: O(n^2)
 *
 """
 
 class Solution:
-    def jump(self, nums: list[int]) -> int:
-        n = len(nums)
+    def checkValidString(self, s: str) -> bool:
+        n = len(s)
 
-        dp = [[-1] * n for _ in range(n)]
+        dp = [[-1] * (n + 1) for _ in range(n)]
 
-        def jumps(index, jump):
-            if index >= n - 1:
-                return jump
+        def solve(idx, cnt):
+            if cnt < 0:
+                return False
 
-            if dp[index][jump] != -1:
-                return dp[index][jump]
+            if idx == n:
+                return cnt == 0
 
-            min_jump = float('inf')
+            if dp[idx][cnt] != -1:
+                return dp[idx][cnt]
 
-            for i in range(1, nums[index] + 1):
-                min_jump = min(
-                    min_jump,
-                    jumps(index + i, jump + 1)
+            if s[idx] == '(':
+                dp[idx][cnt] = solve(idx + 1, cnt + 1)
+
+            elif s[idx] == ')':
+                dp[idx][cnt] = solve(idx + 1, cnt - 1)
+
+            else:
+                dp[idx][cnt] = (
+                    solve(idx + 1, cnt + 1) or
+                    solve(idx + 1, cnt - 1) or
+                    solve(idx + 1, cnt)
                 )
 
-            dp[index][jump] = min_jump
+            return dp[idx][cnt]
 
-            return dp[index][jump]
-
-        return jumps(0, 0)
+        return solve(0, 0)

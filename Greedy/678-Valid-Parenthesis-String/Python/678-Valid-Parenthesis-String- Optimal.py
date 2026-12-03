@@ -1,8 +1,8 @@
 
 """
 *
-* Problem: 45. Jump Game II
-* Approach: Optimal - Greedy + Range Expansion
+* Problem: 678. Valid Parenthesis String
+* Approach: Optimal - Greedy + Range of Open Parentheses
 *
 * Time Complexity: O(n)
 * Space Complexity: O(1)
@@ -10,21 +10,27 @@
 """
 
 class Solution:
-    def jump(self, nums: list[int]) -> int:
-        n = len(nums)
+    def checkValidString(self, s: str) -> bool:
+        min_range = 0
+        max_range = 0
 
-        jump = 0
-        l = 0
-        r = 0
+        for st in s:
+            if st == '(':
+                min_range += 1
+                max_range += 1
 
-        while r < n - 1:
-            farthest = 0
+            elif st == ')':
+                min_range -= 1
+                max_range -= 1
 
-            for i in range(l, r + 1):
-                farthest = max(farthest, i + nums[i])
+            else:
+                min_range -= 1
+                max_range += 1
 
-            jump += 1
-            l = r + 1
-            r = farthest
+            if min_range < 0:
+                min_range = 0
 
-        return jump
+            if max_range < 0:
+                return False
+
+        return min_range == 0

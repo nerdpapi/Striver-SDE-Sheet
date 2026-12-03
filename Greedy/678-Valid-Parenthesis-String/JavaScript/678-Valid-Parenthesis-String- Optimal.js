@@ -1,30 +1,38 @@
 
 /*
- * Problem: 45. Jump Game II
- * Approach: Optimal - Greedy + Range Expansion
+ * Problem: 678. Valid Parenthesis String
+ * Approach: Optimal - Greedy + Range of Open Parentheses
  *
  * Time Complexity: O(n)
  * Space Complexity: O(1)
  */
 
-var jump = function(nums) {
-    let n = nums.length;
+var checkValidString = function(s) {
+    let min_range = 0;
+    let max_range = 0;
 
-    let jump = 0;
-    let l = 0;
-    let r = 0;
+    for (let st of s) {
+        if (st === '(') {
+            min_range++;
+            max_range++;
 
-    while (r < n - 1) {
-        let farthest = 0;
+        } else if (st === ')') {
+            min_range--;
+            max_range--;
 
-        for (let i = l; i <= r; i++) {
-            farthest = Math.max(farthest, i + nums[i]);
+        } else {
+            min_range--;
+            max_range++;
         }
 
-        jump++;
-        l = r + 1;
-        r = farthest;
+        if (min_range < 0) {
+            min_range = 0;
+        }
+
+        if (max_range < 0) {
+            return false;
+        }
     }
 
-    return jump;
+    return min_range === 0;
 };

@@ -1,37 +1,40 @@
 
 """
 *
-* Problem: 45. Jump Game II
-* Approach: Better - Recursion + 2D Memoization
+* Problem: 135. Candy
+* Approach: Better - Single Auxiliary Array
 *
-* Time Complexity: O(n^3)
-* Space Complexity: O(n^2) + O(n) recursion stack
+* Time Complexity: O(n)
+* Space Complexity: O(n)
 *
 """
 
 class Solution:
-    def jump(self, nums: list[int]) -> int:
-        n = len(nums)
+    def candy(self, ratings: list[int]) -> int:
+        n = len(ratings)
 
-        dp = [[-1] * n for _ in range(n)]
+        left = [0] * n
+        left[0] = 1
 
-        def jumps(index, jump):
-            if index >= n - 1:
-                return jump
+        for i in range(1, n):
+            if ratings[i] > ratings[i - 1]:
+                left[i] = left[i - 1] + 1
+            else:
+                left[i] = 1
 
-            if dp[index][jump] != -1:
-                return dp[index][jump]
+        curr = 1
+        right = 1
 
-            min_jump = float('inf')
+        total = max(1, left[n - 1])
 
-            for i in range(1, nums[index] + 1):
-                min_jump = min(
-                    min_jump,
-                    jumps(index + i, jump + 1)
-                )
+        for i in range(n - 2, -1, -1):
+            if ratings[i] > ratings[i + 1]:
+                curr = right + 1
+                right = curr
+            else:
+                curr = 1
+                right = 1
 
-            dp[index][jump] = min_jump
+            total += max(left[i], curr)
 
-            return dp[index][jump]
-
-        return jumps(0, 0)
+        return total

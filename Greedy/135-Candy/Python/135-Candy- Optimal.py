@@ -1,8 +1,8 @@
 
 """
 *
-* Problem: 45. Jump Game II
-* Approach: Optimal - Greedy + Range Expansion
+* Problem: 135. Candy
+* Approach: Optimal - Greedy + Slope Approach
 *
 * Time Complexity: O(n)
 * Space Complexity: O(1)
@@ -10,21 +10,37 @@
 """
 
 class Solution:
-    def jump(self, nums: list[int]) -> int:
-        n = len(nums)
+    def candy(self, ratings: list[int]) -> int:
+        total = 1
+        i = 1
+        n = len(ratings)
 
-        jump = 0
-        l = 0
-        r = 0
+        while i < n:
 
-        while r < n - 1:
-            farthest = 0
+            # Flat slope
+            if ratings[i] == ratings[i - 1]:
+                total += 1
+                i += 1
+                continue
 
-            for i in range(l, r + 1):
-                farthest = max(farthest, i + nums[i])
+            # Increasing slope
+            peak = 1
 
-            jump += 1
-            l = r + 1
-            r = farthest
+            while i < n and ratings[i] > ratings[i - 1]:
+                peak += 1
+                total += peak
+                i += 1
 
-        return jump
+            # Decreasing slope
+            down = 1
+
+            while i < n and ratings[i] < ratings[i - 1]:
+                total += down
+                down += 1
+                i += 1
+
+            # Adjust the peak if necessary
+            if down > peak:
+                total += down - peak
+
+        return total

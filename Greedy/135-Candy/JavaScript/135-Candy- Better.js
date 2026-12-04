@@ -1,42 +1,42 @@
 
 /*
- * Problem: 45. Jump Game II
- * Approach: Better - Recursion + 2D Memoization
+ * Problem: 135. Candy
+ * Approach: Better - Single Auxiliary Array
  *
- * Time Complexity: O(n^3)
- * Space Complexity: O(n^2) + O(n) recursion stack
+ * Time Complexity: O(n)
+ * Space Complexity: O(n)
  */
 
-var jump = function(nums) {
-    let n = nums.length;
+var candy = function(ratings) {
+    let n = ratings.length;
 
-    let dp = Array.from(
-        { length: n },
-        () => new Array(n).fill(-1)
-    );
+    let left = new Array(n).fill(0);
+    left[0] = 1;
 
-    function jumps(index, jump) {
-        if (index >= n - 1) {
-            return jump;
+    for (let i = 1; i < n; i++) {
+        if (ratings[i] > ratings[i - 1]) {
+            left[i] = left[i - 1] + 1;
+        } else {
+            left[i] = 1;
         }
-
-        if (dp[index][jump] !== -1) {
-            return dp[index][jump];
-        }
-
-        let minJump = Infinity;
-
-        for (let i = 1; i <= nums[index]; i++) {
-            minJump = Math.min(
-                minJump,
-                jumps(index + i, jump + 1)
-            );
-        }
-
-        dp[index][jump] = minJump;
-
-        return dp[index][jump];
     }
 
-    return jumps(0, 0);
+    let curr = 1;
+    let right = 1;
+
+    let total = Math.max(1, left[n - 1]);
+
+    for (let i = n - 2; i >= 0; i--) {
+        if (ratings[i] > ratings[i + 1]) {
+            curr = right + 1;
+            right = curr;
+        } else {
+            curr = 1;
+            right = 1;
+        }
+
+        total += Math.max(left[i], curr);
+    }
+
+    return total;
 };

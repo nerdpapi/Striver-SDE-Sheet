@@ -1,30 +1,49 @@
 
 /*
- * Problem: 45. Jump Game II
- * Approach: Optimal - Greedy + Range Expansion
+ * Problem: 135. Candy
+ * Approach: Optimal - Greedy + Slope Approach
  *
  * Time Complexity: O(n)
  * Space Complexity: O(1)
  */
 
-var jump = function(nums) {
-    let n = nums.length;
+var candy = function(ratings) {
+    let total = 1;
+    let i = 1;
+    let n = ratings.length;
 
-    let jump = 0;
-    let l = 0;
-    let r = 0;
+    while (i < n) {
 
-    while (r < n - 1) {
-        let farthest = 0;
-
-        for (let i = l; i <= r; i++) {
-            farthest = Math.max(farthest, i + nums[i]);
+        // Flat slope
+        if (ratings[i] === ratings[i - 1]) {
+            total++;
+            i++;
+            continue;
         }
 
-        jump++;
-        l = r + 1;
-        r = farthest;
+        // Increasing slope
+        let peak = 1;
+
+        while (i < n && ratings[i] > ratings[i - 1]) {
+            peak++;
+            total += peak;
+            i++;
+        }
+
+        // Decreasing slope
+        let down = 1;
+
+        while (i < n && ratings[i] < ratings[i - 1]) {
+            total += down;
+            down++;
+            i++;
+        }
+
+        // Adjust the peak if necessary
+        if (down > peak) {
+            total += down - peak;
+        }
     }
 
-    return jump;
+    return total;
 };

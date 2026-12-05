@@ -1,39 +1,36 @@
 
 /*
- * Problem: Shop in Candy Store
- * Approach: Optimal - Greedy + Sorting + Two Pointers
+ * Problem: Fractional Knapsack
+ * Approach: Optimal - Greedy + Value-to-Weight Ratio
  *
  * Time Complexity: O(n log n)
- * Space Complexity: O(1) excluding sorting
+ * Space Complexity: O(n)
  */
 
 class Solution {
-    minMaxCandy(prices, k) {
-        prices.sort((a, b) => a - b);
-        let n = prices.length;
+    fractionalKnapsack(val, wt, capacity) {
+        let items = val.map((value, i) => [value, wt[i]]);
 
-        // Calculate maximum cost
-        let maxCost = 0;
-        let free = 0;
-        let buy = n - 1;
+        items.sort((a, b) => (b[0] / b[1]) - (a[0] / a[1]));
 
-        while (free <= buy) {
-            maxCost += prices[buy];
-            buy--;
-            free += k;
+        let n = items.length;
+        let total = 0;
+
+        for (let i = 0; i < n; i++) {
+
+            // Take the complete item
+            if (items[i][1] <= capacity) {
+                total += items[i][0];
+                capacity -= items[i][1];
+            }
+
+            // Take a fraction of the item
+            else {
+                total += (items[i][0] * capacity) / items[i][1];
+                break;
+            }
         }
 
-        // Calculate minimum cost
-        let minCost = 0;
-        buy = 0;
-        free = n - 1;
-
-        while (buy <= free) {
-            minCost += prices[buy];
-            buy++;
-            free -= k;
-        }
-
-        return [minCost, maxCost];
+        return total;
     }
 }

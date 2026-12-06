@@ -1,36 +1,39 @@
 
 /*
- * Problem: Maximum Meetings in One Room
- * Approach: Optimal - Greedy + Sorting by Finish Time
+ * Problem: Shop in Candy Store
+ * Approach: Optimal - Greedy + Sorting + Two Pointers
  *
  * Time Complexity: O(n log n)
- * Space Complexity: O(n)
+ * Space Complexity: O(1) excluding sorting
  */
 
 class Solution {
-    maxMeetings(s, f) {
-        let meetings = [];
+    minMaxCandy(prices, k) {
+        prices.sort((a, b) => a - b);
+        let n = prices.length;
 
-        for (let i = 0; i < s.length; i++) {
-            meetings.push([s[i], f[i], i + 1]);
+        // Calculate maximum cost
+        let maxCost = 0;
+        let free = 0;
+        let buy = n - 1;
+
+        while (free <= buy) {
+            maxCost += prices[buy];
+            buy--;
+            free += k;
         }
 
-        meetings.sort((a, b) => a[1] - b[1]);
+        // Calculate minimum cost
+        let minCost = 0;
+        buy = 0;
+        free = n - 1;
 
-        let cnt = 1;
-        let lastEndTime = meetings[0][1];
-        let n = meetings.length;
-
-        let ds = [meetings[0][2]];
-
-        for (let i = 1; i < n; i++) {
-            if (meetings[i][0] > lastEndTime) {
-                cnt++;
-                lastEndTime = meetings[i][1];
-                ds.push(meetings[i][2]);
-            }
+        while (buy <= free) {
+            minCost += prices[buy];
+            buy++;
+            free -= k;
         }
 
-        return ds.sort((a, b) => a - b);
+        return [minCost, maxCost];
     }
 }

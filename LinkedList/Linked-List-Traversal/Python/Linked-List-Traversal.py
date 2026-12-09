@@ -6,7 +6,7 @@ Space: O(1) auxiliary, O(n) including output
 """
 
 class Solution:
-    def printList(self, head: 'Node') -> list[int]:
+    def printList(self, head) -> list[int]:
         arr = []
         temp = head
 

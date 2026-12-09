@@ -1,20 +1,20 @@
 /*
-Problem: Linked List Traversal
+Problem: Length of Linked List
 Approach: Optimal - Iterative Traversal
 Time: O(n)
-Space: O(1) auxiliary, O(n) including output
+Space: O(1)
 */
 
 class Solution {
-    printList(head) {
-        let arr = [];
+    getCount(head) {
+        let cnt = 0;
         let temp = head;
 
         while (temp !== null) {
-            arr.push(temp.data);
             temp = temp.next;
+            cnt++;
         }
 
-        return arr;
+        return cnt;
     }
 }

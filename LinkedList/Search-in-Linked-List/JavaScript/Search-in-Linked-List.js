@@ -1,20 +1,22 @@
 /*
-Problem: Length of Linked List
-Approach: Optimal - Iterative Traversal
+Problem: Search in Linked List
+Approach: Optimal - Linear Search
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    getCount(head) {
-        let cnt = 0;
+    searchKey(head, key) {
         let temp = head;
 
         while (temp !== null) {
+            if (temp.data === key) {
+                return true;
+            }
+
             temp = temp.next;
-            cnt++;
         }
 
-        return cnt;
+        return false;
     }
 }

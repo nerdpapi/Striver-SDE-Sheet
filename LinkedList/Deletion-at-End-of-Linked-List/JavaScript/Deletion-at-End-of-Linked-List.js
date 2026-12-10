@@ -1,17 +1,25 @@
 /*
- * Problem: Delete Head of Linked List
- * Approach: Optimal - Head Reference Update
+ * Problem: Deletion at End of Linked List
+ * Approach: Optimal - Iterative Traversal + Reference Update
  *
- * Time Complexity: O(1)
+ * Time Complexity: O(n)
  * Space Complexity: O(1)
  */
 
 class Solution {
-    deleteHead(head) {
-        if (!head) {
-            return head;
+    removeLastNode(head) {
+        if (!head || !head.next) {
+            return null;
         }
 
-        return head.next;
+        let temp = head;
+
+        while (temp.next.next !== null) {
+            temp = temp.next;
+        }
+
+        temp.next = null;
+
+        return head;
     }
 }

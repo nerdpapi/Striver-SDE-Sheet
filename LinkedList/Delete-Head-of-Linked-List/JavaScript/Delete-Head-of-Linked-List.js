@@ -1,31 +1,17 @@
-
 /*
- * Problem: Array to Linked List
- * Approach: Optimal - Iterative Node Creation
+ * Problem: Delete Head of Linked List
+ * Approach: Optimal - Head Reference Update
  *
- * Time Complexity: O(n)
- * Space Complexity: O(n) including output
- * Auxiliary Space Complexity: O(1)
+ * Time Complexity: O(1)
+ * Space Complexity: O(1)
  */
 
-class Node {
-    constructor(data) {
-        this.data = data;
-        this.next = null;
-    }
-}
-
 class Solution {
-    arrayToList(arr) {
-        let head = new Node(arr[0]);
-        let mover = head;
-
-        for (let i = 1; i < arr.length; i++) {
-            let temp = new Node(arr[i]);
-            mover.next = temp;
-            mover = mover.next;
+    deleteHead(head) {
+        if (!head) {
+            return head;
         }
 
-        return head;
+        return head.next;
     }
 }

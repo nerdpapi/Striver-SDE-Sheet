@@ -21,3 +21,20 @@ class Solution:
         temp.next = None
 
         return head
+"Alternative solution using prev pointer"
+
+class Solution:
+    def removeLastNode(self, head):
+        if not head or not head.next:
+            return None
+
+        temp = head
+        prev = None
+
+        while temp.next:
+            prev = temp
+            temp = temp.next
+
+        prev.next = None
+
+        return head

@@ -1,6 +1,6 @@
 """
 *
-* Problem: Linked List Delete at Position
+* Problem: Deletion at End of Linked List
 * Approach: Optimal - Iterative Traversal + Reference Update
 *
 * Time Complexity: O(n)
@@ -9,24 +9,32 @@
 """
 
 class Solution:
-    def deleteNode(self, head, x):
-        if not head:
-            return head
-
-        if x == 1:
-            return head.next
+    def removeLastNode(self, head):
+        if not head or not head.next:
+            return None
 
         temp = head
-        count = 1
+
+        while temp.next.next != None:
+            temp = temp.next
+
+        temp.next = None
+
+        return head
+"Alternative solution using prev pointer"
+
+class Solution:
+    def removeLastNode(self, head):
+        if not head or not head.next:
+            return None
+
+        temp = head
         prev = None
 
-        while temp:
-            if count == x:
-                prev.next = prev.next.next
-                break
-
+        while temp.next:
             prev = temp
             temp = temp.next
-            count += 1
+
+        prev.next = None
 
         return head

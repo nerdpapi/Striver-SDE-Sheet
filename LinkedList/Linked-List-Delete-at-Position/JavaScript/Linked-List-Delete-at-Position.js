@@ -1,5 +1,5 @@
 /*
- * Problem: Deletion at End of Linked List
+ * Problem: Linked List Delete at Position
  * Approach: Optimal - Iterative Traversal + Reference Update
  *
  * Time Complexity: O(n)
@@ -7,18 +7,29 @@
  */
 
 class Solution {
-    removeLastNode(head) {
-        if (!head || !head.next) {
-            return null;
+    deleteNode(head, x) {
+        if (!head) {
+            return head;
+        }
+
+        if (x === 1) {
+            return head.next;
         }
 
         let temp = head;
+        let count = 1;
+        let prev = null;
 
-        while (temp.next.next !== null) {
+        while (temp) {
+            if (count === x) {
+                prev.next = prev.next.next;
+                break;
+            }
+
+            prev = temp;
             temp = temp.next;
+            count += 1;
         }
-
-        temp.next = null;
 
         return head;
     }

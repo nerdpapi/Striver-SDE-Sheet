@@ -1,15 +1,24 @@
 /*
-Problem: Linked List Insertion At Beginning
-Approach: Optimal - Head Pointer Manipulation
-Time: O(1)
+Problem: Linked List End Insertion
+Approach: Iterative Traversal
+Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertAtFront(head, x) {
-        let temp = new Node(x);
-        temp.next = head;
-        head = temp;
+    insertAtEnd(head, x) {
+        let newNode = new Node(x);
+        let temp = head;
+
+        if (!head) {
+            return newNode;
+        }
+
+        while (temp.next) {
+            temp = temp.next;
+        }
+
+        temp.next = newNode;
 
         return head;
     }

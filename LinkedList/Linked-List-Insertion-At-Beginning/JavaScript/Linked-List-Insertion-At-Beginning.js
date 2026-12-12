@@ -1,20 +1,16 @@
 /*
-Problem: Length of Linked List
-Approach: Optimal - Iterative Traversal
-Time: O(n)
+Problem: Linked List Insertion At Beginning
+Approach: Optimal - Head Pointer Manipulation
+Time: O(1)
 Space: O(1)
 */
 
 class Solution {
-    getCount(head) {
-        let cnt = 0;
-        let temp = head;
+    insertAtFront(head, x) {
+        let temp = new Node(x);
+        temp.next = head;
+        head = temp;
 
-        while (temp !== null) {
-            temp = temp.next;
-            cnt++;
-        }
-
-        return cnt;
+        return head;
     }
 }

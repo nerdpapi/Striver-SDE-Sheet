@@ -1,37 +1,30 @@
-/*
- * Problem: Remove K'th in Linked List
- * Approach: Optimal - Iterative Traversal + Counter Reset
- *
- * Time Complexity: O(n)
- * Space Complexity: O(1)
- */
+"""
+Problem: 203. Remove Linked List Elements
+Approach: Optimal - Iterative Deletion Using Pointers
+Time: O(n)
+Space: O(1)
+"""
 
-class Solution {
-    deleteK(head, k) {
-        if (!head) {
-            return head;
-        }
+class Solution:
+    def removeElements(
+        self, head: ListNode | None, val: int
+    ) -> ListNode | None:
 
-        if (k === 1) {
-            return null;
-        }
+        if not head:
+            return None
 
-        let temp = head;
-        let prev = null;
-        let cnt = 1;
+        while head and head.val == val:
+            head = head.next
 
-        while (temp) {
-            if (cnt === k) {
-                prev.next = temp.next;
-                cnt = 0;
-            } else {
-                prev = temp;
-            }
+        temp = head
+        prev = None
 
-            temp = temp.next;
-            cnt++;
-        }
+        while temp:
+            if temp.val == val:
+                prev.next = prev.next.next
+            else:
+                prev = temp
 
-        return head;
-    }
-}
+            temp = temp.next
+
+        return head

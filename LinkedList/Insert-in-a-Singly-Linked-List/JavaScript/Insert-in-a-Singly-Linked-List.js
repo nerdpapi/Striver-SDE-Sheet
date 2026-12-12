@@ -1,24 +1,41 @@
 /*
-Problem: Linked List End Insertion
-Approach: Iterative Traversal
+Problem: Insert in a Singly Linked List
+Approach: Iterative Traversal - Single Pointer
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertAtEnd(head, x) {
-        let newNode = new Node(x);
-        let temp = head;
+    insertPos(head, pos, val) {
+        let newNode = new Node(val);
 
         if (!head) {
-            return newNode;
+            if (pos === 1) {
+                return newNode;
+            } else {
+                return null;
+            }
         }
 
-        while (temp.next) {
+        if (pos === 1) {
+            let temp = newNode;
+            temp.next = head;
+            return temp;
+        }
+
+        let cnt = 1;
+        let temp = head;
+
+        while (temp) {
+            if (cnt === pos - 1) {
+                newNode.next = temp.next;
+                temp.next = newNode;
+                break;
+            }
+
             temp = temp.next;
+            cnt++;
         }
-
-        temp.next = newNode;
 
         return head;
     }

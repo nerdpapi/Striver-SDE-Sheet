@@ -1,31 +1,21 @@
 /*
-Problem: 203. Remove Linked List Elements
-Approach: Optimal - Iterative Deletion Using Pointers
-Time: O(n)
+Problem: Delete Head of Doubly Linked List
+Approach: Optimal - Pointer Manipulation
+Time: O(1)
 Space: O(1)
 */
 
-var removeElements = function(head, val) {
-    if (!head) {
-        return null;
-    }
-
-    while (head && head.val === val) {
-        head = head.next;
-    }
-
-    let temp = head;
-    let prev = null;
-
-    while (temp) {
-        if (temp.val === val) {
-            prev.next = prev.next.next;
-        } else {
-            prev = temp;
+class Solution {
+    deleteHead(head) {
+        if (!head || head.next === null) {
+            return null;
         }
 
-        temp = temp.next;
-    }
+        let temp = head;
+        head = head.next;
+        head.prev = null;
+        temp.next = null;
 
-    return head;
-};
+        return head;
+    }
+}

@@ -1,17 +1,17 @@
 /*
-Problem: Delete at Position in a Doubly Linked List
+Problem: Delete a Given Node in Doubly Linked List
 Approach: Optimal - Bidirectional Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    delPos(head, k) {
-        if (!head || k <= 0) {
+    deleteNode(head, val) {
+        if (!head) {
             return head;
         }
 
-        if (k === 1) {
+        if (head.val === val) {
             let temp = head;
             head = head.next;
 
@@ -24,10 +24,9 @@ class Solution {
         }
 
         let temp = head;
-        let cnt = 1;
 
         while (temp) {
-            if (cnt === k) {
+            if (temp.val === val) {
                 temp.prev.next = temp.next;
 
                 if (temp.next) {
@@ -40,7 +39,6 @@ class Solution {
             }
 
             temp = temp.next;
-            cnt++;
         }
 
         return head;

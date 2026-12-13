@@ -1,20 +1,24 @@
 /*
-Problem: Delete Head of Doubly Linked List
-Approach: Optimal - Pointer Manipulation
-Time: O(1)
+Problem: Delete Tail of Doubly Linked List
+Approach: Optimal - Traversal and Pointer Manipulation
+Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    deleteHead(head) {
-        if (!head || head.next === null) {
+    delTail(head) {
+        if (!head || !head.next) {
             return null;
         }
 
         let temp = head;
-        head = head.next;
-        head.prev = null;
-        temp.next = null;
+
+        while (temp.next) {
+            temp = temp.next;
+        }
+
+        temp.prev.next = null;
+        temp.prev = null;
 
         return head;
     }

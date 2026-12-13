@@ -1,31 +1,25 @@
 /*
-Problem: Delete a Given Node in Linked List
-Approach: Two Pointer Traversal
+Problem: Doubly Linked List from an Array
+Approach: Optimal - Iterative Node Creation
 Time: O(n)
-Space: O(1)
+Space: O(n) for nodes, O(1) auxiliary
 */
 
 class Solution {
-    deleteNode(head, val) {
-        if (!head) {
-            return head;
+    createDLL(arr) {
+        if (arr.length === 0) {
+            return null;
         }
 
-        if (head.val === val) {
-            return head.next;
-        }
+        let n = arr.length;
+        let head = new Node(arr[0]);
+        let mover = head;
 
-        let temp = head;
-        let prev = null;
-
-        while (temp) {
-            if (temp.val === val) {
-                prev.next = temp.next;
-                break;
-            }
-
-            prev = temp;
-            temp = temp.next;
+        for (let i = 1; i < n; i++) {
+            let temp = new Node(arr[i]);
+            mover.next = temp;
+            temp.prev = mover;
+            mover = temp;
         }
 
         return head;

@@ -1,30 +1,35 @@
 /*
-Problem: Insert a Node in Doubly Linked List
+Problem: Insert Before Kth Node in Doubly Linked List
 Approach: Optimal - Traversal and Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertAtPos(head, p, x) {
-        if (!head) {
-            return head;
+    insertBeforeKth(head, k, val) {
+        let newNode = new Node(val);
+
+        if (k === 1) {
+            newNode.next = head;
+
+            if (head) {
+                head.prev = newNode;
+            }
+
+            return newNode;
         }
 
-        let newNode = new Node(x);
         let temp = head;
-        let cnt = 0;
+        let cnt = 1;
 
         while (temp) {
-            if (cnt === p) {
-                newNode.next = temp.next;
-                newNode.prev = temp;
+            if (cnt === k) {
+                newNode.next = temp;
+                newNode.prev = temp.prev;
 
-                if (temp.next) {
-                    temp.next.prev = newNode;
-                }
+                temp.prev.next = newNode;
+                temp.prev = newNode;
 
-                temp.next = newNode;
                 break;
             }
 

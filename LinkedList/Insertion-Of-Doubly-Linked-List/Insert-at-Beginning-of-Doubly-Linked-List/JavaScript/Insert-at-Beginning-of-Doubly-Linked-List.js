@@ -1,20 +1,18 @@
 /*
-Problem: Length of Linked List
-Approach: Optimal - Iterative Traversal
-Time: O(n)
+Problem: Insert at Beginning of Doubly Linked List
+Approach: Optimal - Direct Pointer Manipulation
+Time: O(1)
 Space: O(1)
 */
 
 class Solution {
-    getCount(head) {
-        let cnt = 0;
-        let temp = head;
+    insertAtFront(head, val) {
+        let newHead = new Node(val, head, null);
 
-        while (temp !== null) {
-            temp = temp.next;
-            cnt++;
+        if (head) {
+            head.prev = newHead;
         }
 
-        return cnt;
+        return newHead;
     }
 }

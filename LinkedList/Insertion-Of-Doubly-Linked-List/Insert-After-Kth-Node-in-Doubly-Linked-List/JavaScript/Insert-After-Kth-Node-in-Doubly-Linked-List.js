@@ -1,35 +1,36 @@
 /*
-Problem: Insert Before Tail of Doubly Linked List
+Problem: Insert a Node in Doubly Linked List
 Approach: Optimal - Traversal and Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertBeforeTail(head, val) {
-        let newNode = new Node(val);
-
+    insertAtPos(head, p, x) {
         if (!head) {
-            return newNode;
+            return head;
         }
 
-        if (!head.next) {
-            newNode.next = head;
-            head.prev = newNode;
-            return newNode;
-        }
-
+        let newNode = new Node(x);
         let temp = head;
+        let cnt = 0;
 
-        while (temp.next) {
+        while (temp) {
+            if (cnt === p) {
+                newNode.next = temp.next;
+                newNode.prev = temp;
+
+                if (temp.next) {
+                    temp.next.prev = newNode;
+                }
+
+                temp.next = newNode;
+                break;
+            }
+
             temp = temp.next;
+            cnt++;
         }
-
-        newNode.next = temp;
-        newNode.prev = temp.prev;
-
-        temp.prev.next = newNode;
-        temp.prev = newNode;
 
         return head;
     }

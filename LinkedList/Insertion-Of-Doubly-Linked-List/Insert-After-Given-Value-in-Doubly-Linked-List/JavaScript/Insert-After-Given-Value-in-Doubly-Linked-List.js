@@ -1,18 +1,33 @@
 /*
-Problem: Insert at Beginning of Doubly Linked List
-Approach: Optimal - Direct Pointer Manipulation
-Time: O(1)
+Problem: Insert After Given Value in Doubly Linked List
+Approach: Optimal - Traversal and Pointer Manipulation
+Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertAtFront(head, val) {
-        let newHead = new Node(val, head, null);
+    insertAfterValue(head, val, x) {
+        if (!head) return head;
 
-        if (head) {
-            head.prev = newHead;
+        let newNode = new Node(x);
+        let temp = head;
+
+        while (temp) {
+            if (temp.data === val) {
+                newNode.next = temp.next;
+                newNode.prev = temp;
+
+                if (temp.next) {
+                    temp.next.prev = newNode;
+                }
+
+                temp.next = newNode;
+                break;
+            }
+
+            temp = temp.next;
         }
 
-        return newHead;
+        return head;
     }
 }

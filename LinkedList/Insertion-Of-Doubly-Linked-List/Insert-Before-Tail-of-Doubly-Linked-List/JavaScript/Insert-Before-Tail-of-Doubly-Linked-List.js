@@ -1,18 +1,36 @@
 /*
-Problem: Insert at Beginning of Doubly Linked List
-Approach: Optimal - Direct Pointer Manipulation
-Time: O(1)
+Problem: Insert Before Tail of Doubly Linked List
+Approach: Optimal - Traversal and Pointer Manipulation
+Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    insertAtFront(head, val) {
-        let newHead = new Node(val, head, null);
+    insertBeforeTail(head, val) {
+        let newNode = new Node(val);
 
-        if (head) {
-            head.prev = newHead;
+        if (!head) {
+            return newNode;
         }
 
-        return newHead;
+        if (!head.next) {
+            newNode.next = head;
+            head.prev = newNode;
+            return newNode;
+        }
+
+        let temp = head;
+
+        while (temp.next) {
+            temp = temp.next;
+        }
+
+        newNode.next = temp;
+        newNode.prev = temp.prev;
+
+        temp.prev.next = newNode;
+        temp.prev = newNode;
+
+        return head;
     }
 }

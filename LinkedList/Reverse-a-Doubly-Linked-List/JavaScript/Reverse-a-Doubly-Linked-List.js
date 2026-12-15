@@ -1,20 +1,29 @@
 /*
-Problem: Linked List Traversal
-Approach: Optimal - Iterative Traversal
+Problem: Reverse a Doubly Linked List
+Approach: Optimal - In-place Pointer Reversal
 Time: O(n)
-Space: O(1) auxiliary, O(n) including output
+Space: O(1)
 */
 
 class Solution {
-    printList(head) {
-        let arr = [];
-        let temp = head;
-
-        while (temp !== null) {
-            arr.push(temp.data);
-            temp = temp.next;
+    reverse(head) {
+        if (!head || !head.next) {
+            return head;
         }
 
-        return arr;
+        let curr = head;
+        let prev = null;
+
+        while (curr) {
+            let nextNode = curr.next;
+
+            curr.next = prev;
+            curr.prev = nextNode;
+
+            prev = curr;
+            curr = nextNode;
+        }
+
+        return prev;
     }
 }

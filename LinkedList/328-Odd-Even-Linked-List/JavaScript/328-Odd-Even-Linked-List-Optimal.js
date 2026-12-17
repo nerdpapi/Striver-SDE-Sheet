@@ -1,53 +1,26 @@
 /*
-Problem: Segregate Evens and Odds in a Linked List
-Approach: Optimal - In-place Pointer Manipulation
+Problem: 328. Odd Even Linked List
+Approach: Optimal - In-place Odd Even Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
-class Solution {
-    divide(head) {
-        if (!head) return head;
+var oddEvenList = function(head) {
+    if (!head) return head;
 
-        let even = null;
-        let odd = null;
-        let evenHead = null;
-        let oddHead = null;
+    let odd = head;
+    let even = head.next;
+    let evenHead = head.next;
 
-        let temp = head;
+    while (even && even.next) {
+        odd.next = odd.next.next;
+        even.next = even.next.next;
 
-        while (temp) {
-            if (temp.data % 2 === 0) {
-                if (!evenHead) {
-                    evenHead = temp;
-                    even = temp;
-                } else {
-                    even.next = temp;
-                    even = temp;
-                }
-            } else {
-                if (!oddHead) {
-                    oddHead = temp;
-                    odd = temp;
-                } else {
-                    odd.next = temp;
-                    odd = temp;
-                }
-            }
-
-            temp = temp.next;
-        }
-
-        if (!evenHead) {
-            return oddHead;
-        }
-
-        if (odd) {
-            odd.next = null;
-        }
-
-        even.next = oddHead;
-
-        return evenHead;
+        odd = odd.next;
+        even = even.next;
     }
-}
+
+    odd.next = evenHead;
+
+    return head;
+};

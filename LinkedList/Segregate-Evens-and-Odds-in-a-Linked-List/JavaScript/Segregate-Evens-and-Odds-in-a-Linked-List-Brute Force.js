@@ -1,29 +1,44 @@
 /*
-Problem: Reverse a Doubly Linked List
-Approach: Optimal - In-place Pointer Reversal
+Problem: Segregate Evens and Odds in a Linked List
+Approach: Brute Force - Array Based Segregation
 Time: O(n)
-Space: O(1)
+Space: O(n)
 */
 
 class Solution {
-    reverse(head) {
-        if (!head || !head.next) {
-            return head;
+    divide(head) {
+        if (!head) return head;
+
+        let arr = [];
+        let temp = head;
+
+        while (temp) {
+            if (temp.data % 2 === 0) {
+                arr.push(temp.data);
+            }
+
+            temp = temp.next;
         }
 
-        let curr = head;
-        let prev = null;
+        temp = head;
 
-        while (curr) {
-            let nextNode = curr.next;
+        while (temp) {
+            if (temp.data % 2 !== 0) {
+                arr.push(temp.data);
+            }
 
-            curr.next = prev;
-            curr.prev = nextNode;
-
-            prev = curr;
-            curr = nextNode;
+            temp = temp.next;
         }
 
-        return prev;
+        let i = 0;
+        temp = head;
+
+        while (temp) {
+            temp.data = arr[i];
+            temp = temp.next;
+            i++;
+        }
+
+        return head;
     }
 }

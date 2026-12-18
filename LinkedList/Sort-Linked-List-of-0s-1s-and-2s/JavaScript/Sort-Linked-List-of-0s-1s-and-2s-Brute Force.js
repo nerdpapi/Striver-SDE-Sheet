@@ -1,37 +1,29 @@
 /*
-Problem: Segregate Evens and Odds in a Linked List
-Approach: Brute Force - Array Based Segregation
-Time: O(n)
+Problem: Sort a Linked List of 0s, 1s and 2s
+Approach: Brute Force - Array and Sorting
+Time: O(n log n)
 Space: O(n)
 */
 
 class Solution {
-    divide(head) {
+    segregate(head) {
         if (!head) return head;
 
         let arr = [];
         let temp = head;
 
+        // Store node values in an array
         while (temp) {
-            if (temp.data % 2 === 0) {
-                arr.push(temp.data);
-            }
-
+            arr.push(temp.data);
             temp = temp.next;
         }
 
+        // Sort the array
+        arr.sort((a, b) => a - b);
+
+        // Overwrite node values
         temp = head;
-
-        while (temp) {
-            if (temp.data % 2 !== 0) {
-                arr.push(temp.data);
-            }
-
-            temp = temp.next;
-        }
-
         let i = 0;
-        temp = head;
 
         while (temp) {
             temp.data = arr[i];

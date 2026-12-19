@@ -6,17 +6,23 @@ Space Complexity: O(1)
 """
 
 class Solution:
-    def removeDuplicates(self, nums: list[int]) -> int:
-        n = len(nums)
+    def maxArea(self, height: list[int]) -> int:
+        n = len(height)
+        maxWater = 0
 
-        if n == 0:
-            return 0
+        i = 0
+        j = n - 1
 
-        j = 0
+        while i < j:
+            h = min(height[i], height[j])
+            w = j - i
 
-        for i in range(1, n):
-            if nums[j] != nums[i]:
-                j += 1
-                nums[j] = nums[i]
+            area = h * w
+            maxWater = max(maxWater, area)
 
-        return j + 1
+            if height[i] < height[j]:
+                i += 1
+            else:
+                j -= 1
+
+        return maxWater

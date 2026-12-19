@@ -6,23 +6,17 @@ Space: O(1)
 """
 
 class Solution:
-    def maxArea(self, height: list[int]) -> int:
-        n = len(height)
-        maxWater = 0
+    def removeDuplicates(self, nums: list[int]) -> int:
+        n = len(nums)
 
-        i = 0
-        j = n - 1
+        if n == 0:
+            return 0
 
-        while i < j:
-            h = min(height[i], height[j])
-            w = j - i
+        j = 0
 
-            area = h * w
-            maxWater = max(maxWater, area)
+        for i in range(1, n):
+            if nums[j] != nums[i]:
+                j += 1
+                nums[j] = nums[i]
 
-            if height[i] < height[j]:
-                i += 1
-            else:
-                j -= 1
-
-        return maxWater
+        return j + 1

@@ -1,29 +1,29 @@
 """
-Problem: 328. Odd Even Linked List
-Approach: Optimal - In-place Odd Even Pointer Manipulation
+Problem: 19. Remove Nth Node From End of List
+Approach: Optimal - Fast and Slow Pointers
 Time: O(n)
 Space: O(1)
 """
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
-        self.next = next    
+        self.next = next
 class Solution:
-    def oddEvenList(self, head: ListNode | None) -> ListNode | None:
-        if not head:
-            return head
+    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
+        fast = head
 
-        odd = head
-        even = head.next
-        evenHead = head.next
+        for i in range(n):
+            fast = fast.next
 
-        while even and even.next:
-            odd.next = odd.next.next
-            even.next = even.next.next
+        if not fast:
+            return head.next
 
-            odd = odd.next
-            even = even.next
+        slow = head
 
-        odd.next = evenHead
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
+
+        slow.next = slow.next.next
 
         return head

@@ -1,21 +1,28 @@
 """
 Problem: 11. Container With Most Water
-Approach: Brute Force - Check All Possible Pairs
-Time: O(n²)
+Approach: Optimal - Two Pointer Approach
+Time: O(n)
 Space: O(1)
 """
 
 class Solution:
     def maxArea(self, height: list[int]) -> int:
         n = len(height)
-        maxArea = 0
+        maxWater = 0
 
-        for i in range(n):
-            for j in range(i + 1, n):
-                h = min(height[i], height[j])
-                w = j - i
+        i = 0
+        j = n - 1
 
-                area = h * w
-                maxArea = max(maxArea, area)
+        while i < j:
+            h = min(height[i], height[j])
+            w = j - i
 
-        return maxArea
+            area = h * w
+            maxWater = max(maxWater, area)
+
+            if height[i] < height[j]:
+                i += 1
+            else:
+                j -= 1
+
+        return maxWater

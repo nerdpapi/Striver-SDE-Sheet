@@ -1,47 +1,37 @@
 /*
-Problem: 328. Odd Even Linked List
-Approach: Brute Force - Array Based Segregation
+Problem: 19. Remove Nth Node From End of List
+Approach: Brute Force - Two Pass Traversal
 Time: O(n)
-Space: O(n)
+Space: O(1)
 */
 
-var oddEvenList = function(head) {
-    if (!head) return head;
-
-    let arr = [];
+var removeNthFromEnd = function(head, n) {
+    let cnt = 0;
     let temp = head;
 
-    // Collect odd-positioned nodes
-    while (temp && temp.next) {
-        arr.push(temp.val);
-        temp = temp.next.next;
+    while (temp) {
+        cnt++;
+        temp = temp.next;
     }
 
-    if (temp) {
-        arr.push(temp.val);
+    if (cnt === n) {
+        return head.next;
     }
 
-    // Collect even-positioned nodes
-    temp = head.next;
-
-    while (temp && temp.next) {
-        arr.push(temp.val);
-        temp = temp.next.next;
-    }
-
-    if (temp) {
-        arr.push(temp.val);
-    }
-
-    // Replace node values
+    let res = cnt - n;
     temp = head;
-    let i = 0;
 
     while (temp) {
-        temp.val = arr[i];
+        res--;
+
+        if (res === 0) {
+            break;
+        }
+
         temp = temp.next;
-        i++;
     }
+
+    temp.next = temp.next.next;
 
     return head;
 };

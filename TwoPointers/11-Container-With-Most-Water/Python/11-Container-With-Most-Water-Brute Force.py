@@ -6,17 +6,16 @@ Space: O(1)
 """
 
 class Solution:
-    def removeDuplicates(self, nums: list[int]) -> int:
-        n = len(nums)
+    def maxArea(self, height: list[int]) -> int:
+        n = len(height)
+        maxArea = 0
 
-        if n == 0:
-            return 0
+        for i in range(n):
+            for j in range(i + 1, n):
+                h = min(height[i], height[j])
+                w = j - i
 
-        j = 0
+                area = h * w
+                maxArea = max(maxArea, area)
 
-        for i in range(1, n):
-            if nums[j] != nums[i]:
-                j += 1
-                nums[j] = nums[i]
-
-        return j + 1
+        return maxArea

@@ -1,25 +1,23 @@
 /*
-Problem: Remove Duplicates from Sorted Array
-Approach: Brute Force - Temporary Array
-Time Complexity: O(n^2)
-Space Complexity: O(n)
+Problem: 11. Container With Most Water
+Approach: Brute Force - Check All Possible Pairs
+Time: O(n²)
+Space: O(1)
 */
 
-var removeDuplicates = function(nums) {
-    let n = nums.length;
-    let temp = [];
+var maxArea = function(height) {
+    let n = height.length;
+    let maxArea = 0;
 
     for (let i = 0; i < n; i++) {
-        if (!temp.includes(nums[i])) {
-            temp.push(nums[i]);
+        for (let j = i + 1; j < n; j++) {
+            let h = Math.min(height[i], height[j]);
+            let w = j - i;
+
+            let area = h * w;
+            maxArea = Math.max(maxArea, area);
         }
     }
 
-    let k = temp.length;
-
-    for (let i = 0; i < k; i++) {
-        nums[i] = temp[i];
-    }
-
-    return k;
+    return maxArea;
 };

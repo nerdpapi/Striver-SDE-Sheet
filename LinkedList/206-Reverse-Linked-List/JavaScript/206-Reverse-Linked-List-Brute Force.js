@@ -1,36 +1,25 @@
 /*
-Problem: Sort a Linked List of 0s, 1s and 2s
-Approach: Brute Force - Array and Sorting
-Time: O(n log n)
+Problem: 206. Reverse Linked List
+Approach: Brute Force - Using Stack
+Time: O(n)
 Space: O(n)
 */
 
-class Solution {
-    segregate(head) {
-        if (!head) return head;
+var reverseList = function(head) {
+    let temp = head;
+    let stack = [];
 
-        let arr = [];
-        let temp = head;
-
-        // Store node values in an array
-        while (temp) {
-            arr.push(temp.data);
-            temp = temp.next;
-        }
-
-        // Sort the array
-        arr.sort((a, b) => a - b);
-
-        // Overwrite node values
-        temp = head;
-        let i = 0;
-
-        while (temp) {
-            temp.data = arr[i];
-            temp = temp.next;
-            i++;
-        }
-
-        return head;
+    while (temp) {
+        stack.push(temp.val);
+        temp = temp.next;
     }
-}
+
+    temp = head;
+
+    while (temp) {
+        temp.val = stack.pop();
+        temp = temp.next;
+    }
+
+    return head;
+};

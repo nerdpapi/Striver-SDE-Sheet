@@ -1,6 +1,6 @@
 /*
 Problem: 206. Reverse Linked List
-Approach: Optimal - Iterative Pointer Reversal
+Approach: Better - Iterative Pointer Reversal
 Time: O(n)
 Space: O(1)
 */

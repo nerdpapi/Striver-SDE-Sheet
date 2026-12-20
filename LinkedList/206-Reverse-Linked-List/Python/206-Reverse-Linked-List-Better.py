@@ -1,44 +1,26 @@
 """
-Problem: Sort a Linked List of 0s, 1s and 2s
-Approach: Better - Counting and Overwriting
+Problem: 206. Reverse Linked List
+Approach: Optimal - Iterative Pointer Reversal
 Time: O(n)
 Space: O(1)
 """
 
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
 class Solution:
-    def segregate(self, head):
-        if not head:
-            return head
+    def reverseList(self, head: ListNode | None) -> ListNode | None:
+        curr = head
+        prev = None
 
-        cnt0 = 0
-        cnt1 = 0
-        cnt2 = 0
+        while curr:
+            nextNode = curr.next
 
-        temp = head
+            curr.next = prev
 
-        while temp:
-            if temp.data == 0:
-                cnt0 += 1
-            elif temp.data == 1:
-                cnt1 += 1
-            else:
-                cnt2 += 1
+            prev = curr
+            curr = nextNode
 
-            temp = temp.next
-
-        temp = head
-
-        while temp:
-            if cnt0:
-                temp.data = 0
-                cnt0 -= 1
-            elif cnt1:
-                temp.data = 1
-                cnt1 -= 1
-            else:
-                temp.data = 2
-                cnt2 -= 1
-
-            temp = temp.next
-
-        return head
+        return prev

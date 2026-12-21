@@ -1,37 +1,37 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Brute Force - Two Pass Traversal
+Problem: Add 1 to a Linked List Number
+Approach: Recursive - Carry Propagation
 Time: O(n)
-Space: O(1)
+Space: O(n) - Recursion Stack
 */
 
-var removeNthFromEnd = function(head, n) {
-    let cnt = 0;
-    let temp = head;
+class Solution {
+    addOne(head) {
 
-    while (temp) {
-        cnt++;
-        temp = temp.next;
-    }
+        function helper(temp) {
+            if (!temp) {
+                return 1;
+            }
 
-    if (cnt === n) {
-        return head.next;
-    }
+            let carry = helper(temp.next);
 
-    let res = cnt - n;
-    temp = head;
+            let total = temp.data + carry;
 
-    while (temp) {
-        res--;
+            temp.data = total % 10;
+            carry = Math.floor(total / 10);
 
-        if (res === 0) {
-            break;
+            return carry;
         }
 
-        temp = temp.next;
+        let carry = helper(head);
+
+        if (carry) {
+            let newHead = new Node(carry);
+            newHead.next = head;
+
+            return newHead;
+        }
+
+        return head;
     }
-
-    temp.next = temp.next.next;
-
-    return head;
-};
+}

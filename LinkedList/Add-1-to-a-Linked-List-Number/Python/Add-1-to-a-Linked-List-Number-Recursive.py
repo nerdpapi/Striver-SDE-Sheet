@@ -1,36 +1,37 @@
 """
-Problem: 19. Remove Nth Node From End of List
-Approach: Brute Force - Two Pass Traversal
+Problem: Add 1 to a Linked List Number
+Approach: Recursive - Carry Propagation
 Time: O(n)
-Space: O(1)
+Space: O(n) - Recursion Stack
 """
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
 class Solution:
-    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
-        cnt = 0
-        temp = head
+    def addOne(self, head):
 
-        while temp:
-            cnt += 1
-            temp = temp.next
+        def helper(temp):
+            if not temp:
+                return 1
 
-        if cnt == n:
-            return head.next
+            carry = helper(temp.next)
 
-        res = cnt - n
-        temp = head
+            total = temp.data + carry
 
-        while temp:
-            res -= 1
+            temp.data = total % 10
+            carry = total // 10
 
-            if res == 0:
-                break
+            return carry
 
-            temp = temp.next
+        carry = helper(head)
 
-        temp.next = temp.next.next
+        if carry:
+            newHead = Node(carry)
+            newHead.next = head
+
+            return newHead
 
         return head

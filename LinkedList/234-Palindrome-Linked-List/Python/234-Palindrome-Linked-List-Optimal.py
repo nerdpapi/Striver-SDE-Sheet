@@ -1,29 +1,52 @@
 """
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
+Problem: 234. Palindrome Linked List
+Approach: Optimal - Fast Slow Pointers and Reversal
 Time: O(n)
 Space: O(1)
 """
+
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
+
 class Solution:
-    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
+    def isPalindrome(self, head: ListNode | None) -> bool:
+        if not head or not head.next:
+            return True
+
+        def reverse(head):
+            curr = head
+            prev = None
+
+            while curr:
+                newNode = curr.next
+                curr.next = prev
+                prev = curr
+                curr = newNode
+
+            return prev
+
         fast = head
-
-        for i in range(n):
-            fast = fast.next
-
-        if not fast:
-            return head.next
-
         slow = head
 
-        while fast.next:
+        while fast.next and fast.next.next:
             slow = slow.next
-            fast = fast.next
+            fast = fast.next.next
 
-        slow.next = slow.next.next
+        newHead = reverse(slow.next)
 
-        return head
+        first = head
+        second = newHead
+
+        while second:
+            if first.val != second.val:
+                reverse(newHead)
+                return False
+
+            first = first.next
+            second = second.next
+
+        reverse(newHead)
+
+        return True

@@ -1,37 +1,28 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Brute Force - Two Pass Traversal
+Problem: 234. Palindrome Linked List
+Approach: Brute Force - Using Stack
 Time: O(n)
-Space: O(1)
+Space: O(n)
 */
 
-var removeNthFromEnd = function(head, n) {
-    let cnt = 0;
+var isPalindrome = function(head) {
     let temp = head;
+    let stack = [];
 
     while (temp) {
-        cnt++;
+        stack.push(temp.val);
         temp = temp.next;
     }
 
-    if (cnt === n) {
-        return head.next;
-    }
-
-    let res = cnt - n;
     temp = head;
 
     while (temp) {
-        res--;
-
-        if (res === 0) {
-            break;
+        if (temp.val !== stack.pop()) {
+            return false;
         }
 
         temp = temp.next;
     }
 
-    temp.next = temp.next.next;
-
-    return head;
+    return true;
 };

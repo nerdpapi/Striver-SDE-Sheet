@@ -1,29 +1,49 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
+Problem: Add 1 to a Linked List Number
+Approach: Optimal - Reverse and Carry Propagation
 Time: O(n)
 Space: O(1)
 */
 
-var removeNthFromEnd = function(head, n) {
-    let fast = head;
+class Solution {
+    addOne(head) {
 
-    for (let i = 0; i < n; i++) {
-        fast = fast.next;
+        function reverse(head) {
+            let curr = head;
+            let prev = null;
+
+            while (curr) {
+                let newNode = curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = newNode;
+            }
+
+            return prev;
+        }
+
+        head = reverse(head);
+
+        let carry = 1;
+        let temp = head;
+        let prev = null;
+
+        while (temp) {
+            let total = temp.data + carry;
+
+            temp.data = total % 10;
+            carry = Math.floor(total / 10);
+
+            prev = temp;
+            temp = temp.next;
+        }
+
+        if (carry) {
+            prev.next = new Node(carry);
+        }
+
+        head = reverse(head);
+
+        return head;
     }
-
-    if (!fast) {
-        return head.next;
-    }
-
-    let slow = head;
-
-    while (fast.next) {
-        slow = slow.next;
-        fast = fast.next;
-    }
-
-    slow.next = slow.next.next;
-
-    return head;
-};
+}

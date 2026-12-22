@@ -1,25 +1,26 @@
 /*
-Problem: 206. Reverse Linked List
-Approach: Brute Force - Using Stack
-Time: O(n)
-Space: O(n)
+Problem: 160. Intersection of Two Linked Lists
+Approach: Brute Force - Nested Traversal
+Time: O(m * n)
+Space: O(1)
 */
 
-var reverseList = function(head) {
-    let temp = head;
-    let stack = [];
+var getIntersectionNode = function(headA, headB) {
+    let t1 = headA;
 
-    while (temp) {
-        stack.push(temp.val);
-        temp = temp.next;
+    while (t1) {
+        let t2 = headB;
+
+        while (t2) {
+            if (t1 === t2) {
+                return t1;
+            }
+
+            t2 = t2.next;
+        }
+
+        t1 = t1.next;
     }
 
-    temp = head;
-
-    while (temp) {
-        temp.val = stack.pop();
-        temp = temp.next;
-    }
-
-    return head;
+    return null;
 };

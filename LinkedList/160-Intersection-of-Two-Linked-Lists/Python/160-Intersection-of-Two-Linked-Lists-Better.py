@@ -1,26 +1,30 @@
 """
-Problem: 206. Reverse Linked List
-Approach: Optimal - Iterative Pointer Reversal
-Time: O(n)
-Space: O(1)
+Problem: 160. Intersection of Two Linked Lists
+Approach: Better - Hashing Using Set
+Time: O(m + n)
+Space: O(m)
 """
-
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
 
 class Solution:
-    def reverseList(self, head: ListNode | None) -> ListNode | None:
-        curr = head
-        prev = None
+    def getIntersectionNode(self, headA: ListNode, headB: ListNode):
+        empty_set = set()
 
-        while curr:
-            nextNode = curr.next
+        temp1 = headA
 
-            curr.next = prev
+        while temp1:
+            empty_set.add(temp1)
+            temp1 = temp1.next
 
-            prev = curr
-            curr = nextNode
+        temp2 = headB
 
-        return prev
+        while temp2:
+            if temp2 in empty_set:
+                return temp2
+
+            temp2 = temp2.next
+
+        return None

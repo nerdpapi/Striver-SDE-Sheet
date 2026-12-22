@@ -1,24 +1,28 @@
 """
-Problem: 206. Reverse Linked List
-Approach: Optimal - Recursive Backtracking
-Time: O(n)
-Space: O(n) - Recursion Stack
+Problem: 160. Intersection of Two Linked Lists
+Approach: Optimal - Two Pointer Head Switching
+Time: O(m + n)
+Space: O(1)
 """
-
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
 
 class Solution:
-    def reverseList(self, head: ListNode | None) -> ListNode | None:
-        if not head or not head.next:
-            return head
+    def getIntersectionNode(self, headA: ListNode, headB: ListNode):
+        t1 = headA
+        t2 = headB
 
-        newHead = self.reverseList(head.next)
+        while t1 != t2:
+            if t1:
+                t1 = t1.next
+            else:
+                t1 = headB
 
-        front = head.next
-        front.next = head
-        head.next = None
+            if t2:
+                t2 = t2.next
+            else:
+                t2 = headA
 
-        return newHead
+        return t1

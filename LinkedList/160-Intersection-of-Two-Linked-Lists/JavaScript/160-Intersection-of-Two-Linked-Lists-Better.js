@@ -1,22 +1,29 @@
 /*
-Problem: 206. Reverse Linked List
-Approach: Better - Iterative Pointer Reversal
-Time: O(n)
-Space: O(1)
+Problem: 160. Intersection of Two Linked Lists
+Approach: Better - Hashing Using Set
+Time: O(m + n)
+Space: O(m)
 */
 
-var reverseList = function(head) {
-    let curr = head;
-    let prev = null;
+var getIntersectionNode = function(headA, headB) {
+    let empty_set = new Set();
 
-    while (curr) {
-        let nextNode = curr.next;
+    let temp1 = headA;
 
-        curr.next = prev;
-
-        prev = curr;
-        curr = nextNode;
+    while (temp1) {
+        empty_set.add(temp1);
+        temp1 = temp1.next;
     }
 
-    return prev;
+    let temp2 = headB;
+
+    while (temp2) {
+        if (empty_set.has(temp2)) {
+            return temp2;
+        }
+
+        temp2 = temp2.next;
+    }
+
+    return null;
 };

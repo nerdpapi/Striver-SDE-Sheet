@@ -1,37 +1,26 @@
 /*
-Problem: 19. Remove Nth Node From End of List
+Problem: 876. Middle of the Linked List
 Approach: Brute Force - Two Pass Traversal
 Time: O(n)
 Space: O(1)
 */
 
-var removeNthFromEnd = function(head, n) {
-    let cnt = 0;
+var middleNode = function(head) {
     let temp = head;
+    let count = 0;
 
     while (temp) {
-        cnt++;
+        count++;
         temp = temp.next;
     }
 
-    if (cnt === n) {
-        return head.next;
-    }
-
-    let res = cnt - n;
     temp = head;
+    let middleNode = Math.floor(count / 2);
 
-    while (temp) {
-        res--;
-
-        if (res === 0) {
-            break;
-        }
-
+    while (middleNode) {
+        middleNode--;
         temp = temp.next;
     }
 
-    temp.next = temp.next.next;
-
-    return head;
+    return temp;
 };

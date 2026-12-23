@@ -1,19 +1,39 @@
 """
 Problem: 31. Next Permutation
-Approach: Brute Force - Generate All Permutations
+Approach: Brute Force - Recursion and Backtracking
 Time: O(n! * n * log(n!))
 Space: O(n! * n)
 """
 
-from itertools import permutations
-
 class Solution:
     def nextPermutation(self, nums: list[int]) -> None:
-        perms = sorted(set(permutations(nums)))
+        n = len(nums)
+        permutations = []
 
-        index = perms.index(tuple(nums))
+        def generate(index):
+            # Base case
+            if index == n:
+                permutations.append(nums[:])
+                return
 
-        if index == len(perms) - 1:
-            nums[:] = perms[0]
-        else:
-            nums[:] = perms[index + 1]
+            for i in range(index, n):
+                # Swap
+                nums[index], nums[i] = nums[i], nums[index]
+
+                # Recursion
+                generate(index + 1)
+
+                # Backtrack
+                nums[index], nums[i] = nums[i], nums[index]
+
+        generate(0)
+
+        permutations.sort()
+
+        for perm in permutations:
+            if perm > nums:
+                nums[:] = perm
+                return
+
+        # If no greater permutation exists
+        nums[:] = permutations[0]

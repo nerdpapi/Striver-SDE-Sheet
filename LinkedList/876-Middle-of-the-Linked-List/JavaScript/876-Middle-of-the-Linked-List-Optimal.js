@@ -1,29 +1,18 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
+Problem: 876. Middle of the Linked List
+Approach: Optimal - Tortoise and Hare Algorithm
 Time: O(n)
 Space: O(1)
 */
 
-var removeNthFromEnd = function(head, n) {
+var middleNode = function(head) {
+    let slow = head;
     let fast = head;
 
-    for (let i = 0; i < n; i++) {
-        fast = fast.next;
-    }
-
-    if (!fast) {
-        return head.next;
-    }
-
-    let slow = head;
-
-    while (fast.next) {
+    while (fast && fast.next) {
         slow = slow.next;
-        fast = fast.next;
+        fast = fast.next.next;
     }
 
-    slow.next = slow.next.next;
-
-    return head;
+    return slow;
 };

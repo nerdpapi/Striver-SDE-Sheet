@@ -1,6 +1,6 @@
 """
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
+Problem: 141. Linked List Cycle
+Approach: Optimal - Floyd's Cycle Detection Algorithm
 Time: O(n)
 Space: O(1)
 """
@@ -8,22 +8,17 @@ class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
+
 class Solution:
-    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
+    def hasCycle(self, head: ListNode | None) -> bool:
         fast = head
-
-        for i in range(n):
-            fast = fast.next
-
-        if not fast:
-            return head.next
-
         slow = head
 
-        while fast.next:
+        while fast and fast.next:
             slow = slow.next
-            fast = fast.next
+            fast = fast.next.next
 
-        slow.next = slow.next.next
+            if slow == fast:
+                return True
 
-        return head
+        return False

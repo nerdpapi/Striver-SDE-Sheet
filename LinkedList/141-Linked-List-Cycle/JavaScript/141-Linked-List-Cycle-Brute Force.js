@@ -1,37 +1,22 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Brute Force - Two Pass Traversal
-Time: O(n)
-Space: O(1)
+Problem: 141. Linked List Cycle
+Approach: Brute Force - Hashing Using Set
+Time: O(n) average
+Space: O(n)
 */
 
-var removeNthFromEnd = function(head, n) {
-    let cnt = 0;
+var hasCycle = function(head) {
+    let seen = new Set();
     let temp = head;
 
     while (temp) {
-        cnt++;
-        temp = temp.next;
-    }
-
-    if (cnt === n) {
-        return head.next;
-    }
-
-    let res = cnt - n;
-    temp = head;
-
-    while (temp) {
-        res--;
-
-        if (res === 0) {
-            break;
+        if (seen.has(temp)) {
+            return true;
         }
 
+        seen.add(temp);
         temp = temp.next;
     }
 
-    temp.next = temp.next.next;
-
-    return head;
+    return false;
 };

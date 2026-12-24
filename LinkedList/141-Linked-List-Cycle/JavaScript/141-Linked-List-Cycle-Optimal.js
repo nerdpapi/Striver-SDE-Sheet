@@ -1,29 +1,22 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
+Problem: 141. Linked List Cycle
+Approach: Optimal - Floyd's Cycle Detection Algorithm
 Time: O(n)
 Space: O(1)
 */
 
-var removeNthFromEnd = function(head, n) {
+var hasCycle = function(head) {
     let fast = head;
-
-    for (let i = 0; i < n; i++) {
-        fast = fast.next;
-    }
-
-    if (!fast) {
-        return head.next;
-    }
-
     let slow = head;
 
-    while (fast.next) {
+    while (fast && fast.next) {
         slow = slow.next;
-        fast = fast.next;
+        fast = fast.next.next;
+
+        if (slow === fast) {
+            return true;
+        }
     }
 
-    slow.next = slow.next.next;
-
-    return head;
+    return false;
 };

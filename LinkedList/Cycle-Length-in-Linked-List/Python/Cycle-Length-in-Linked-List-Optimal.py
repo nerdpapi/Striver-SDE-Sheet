@@ -1,24 +1,27 @@
 """
-Problem: 141. Linked List Cycle
+Problem: Cycle Length in Linked List
 Approach: Optimal - Floyd's Cycle Detection Algorithm
 Time: O(n)
 Space: O(1)
 """
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
 
 class Solution:
-    def hasCycle(self, head: ListNode | None) -> bool:
-        fast = head
+    def lengthOfLoop(self, head):
         slow = head
+        fast = head
 
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
 
             if slow == fast:
-                return True
+                cnt = 1
+                fast = fast.next
 
-        return False
+                while fast != slow:
+                    cnt += 1
+                    fast = fast.next
+
+                return cnt
+
+        return 0

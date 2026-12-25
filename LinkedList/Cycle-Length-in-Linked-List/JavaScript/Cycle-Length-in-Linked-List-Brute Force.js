@@ -1,22 +1,27 @@
 /*
-Problem: 141. Linked List Cycle
-Approach: Brute Force - Hashing Using Set
+Problem: Cycle Length in Linked List
+Approach: Brute Force - Hashing Using Map
 Time: O(n) average
 Space: O(n)
 */
 
-var hasCycle = function(head) {
-    let seen = new Set();
-    let temp = head;
+class Solution {
+    lengthOfLoop(head) {
+        let seen = new Map();
+        let temp = head;
+        let cnt = 0;
 
-    while (temp) {
-        if (seen.has(temp)) {
-            return true;
+        while (temp) {
+            cnt++;
+
+            if (seen.has(temp)) {
+                return cnt - seen.get(temp);
+            }
+
+            seen.set(temp, cnt);
+            temp = temp.next;
         }
 
-        seen.add(temp);
-        temp = temp.next;
+        return 0;
     }
-
-    return false;
-};
+}

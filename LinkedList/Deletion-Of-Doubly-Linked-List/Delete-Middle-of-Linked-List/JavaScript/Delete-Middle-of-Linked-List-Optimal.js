@@ -1,22 +1,26 @@
 /*
-Problem: 141. Linked List Cycle
-Approach: Optimal - Floyd's Cycle Detection Algorithm
+Problem: Delete Middle of Linked List
+Approach: Optimal - Fast and Slow Pointers
 Time: O(n)
 Space: O(1)
 */
 
-var hasCycle = function(head) {
-    let fast = head;
-    let slow = head;
-
-    while (fast && fast.next) {
-        slow = slow.next;
-        fast = fast.next.next;
-
-        if (slow === fast) {
-            return true;
+class Solution {
+    deleteMid(head) {
+        if (!head || !head.next) {
+            return null;
         }
-    }
 
-    return false;
-};
+        let slow = head;
+        let fast = head.next.next;
+
+        while (fast && fast.next) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        slow.next = slow.next.next;
+
+        return head;
+    }
+}

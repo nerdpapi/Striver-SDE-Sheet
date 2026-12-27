@@ -8,21 +8,25 @@ Space Complexity: O(n)
 
 class Solution:
     def reverseWords(self, s: str) -> str:
-        rev_s = s[::-1]
-        ans = ""
-        i = 0
+        i = len(s) - 1
+        result = []
 
-        while i < len(rev_s):
-            while i < len(rev_s) and rev_s[i] == " ":
-                i += 1
+        while i >= 0:
 
-            word = ""
+            # Skip spaces
+            while i >= 0 and s[i] == " ":
+                i -= 1
 
-            while i < len(rev_s) and rev_s[i] != " ":
-                word += rev_s[i]
-                i += 1
+            if i < 0:
+                break
 
-            if word:
-                ans += " " + word[::-1]
+            # Mark the end of the word
+            j = i
 
-        return ans.strip()
+            # Find the beginning of the word
+            while i >= 0 and s[i] != " ":
+                i -= 1
+
+            result.append(s[i + 1:j + 1])
+
+        return " ".join(result)

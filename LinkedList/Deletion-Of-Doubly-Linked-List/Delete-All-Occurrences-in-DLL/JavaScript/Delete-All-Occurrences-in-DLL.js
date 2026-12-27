@@ -1,44 +1,36 @@
 /*
-Problem: Delete a Given Node in Doubly Linked List
-Approach: Optimal - Bidirectional Pointer Manipulation
+Problem: Delete All Occurrences in DLL
+Approach: Optimal - In-place Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
 class Solution {
-    deleteNode(head, val) {
-        if (!head) {
-            return head;
-        }
-
-        if (head.val === val) {
-            let temp = head;
-            head = head.next;
-
-            if (head) {
-                head.prev = null;
-            }
-
-            temp.next = null;
-            return head;
-        }
-
+    deleteAllOccurOfX(head, x) {
         let temp = head;
 
         while (temp) {
-            if (temp.val === val) {
-                temp.prev.next = temp.next;
-
-                if (temp.next) {
-                    temp.next.prev = temp.prev;
+            if (temp.data === x) {
+                if (temp === head) {
+                    head = head.next;
                 }
 
-                temp.next = null;
-                temp.prev = null;
-                break;
-            }
+                let prev = temp.prev;
+                let front = temp.next;
 
-            temp = temp.next;
+                if (prev) {
+                    prev.next = front;
+                }
+
+                if (front) {
+                    front.prev = prev;
+                }
+
+                temp = front;
+
+            } else {
+                temp = temp.next;
+            }
         }
 
         return head;

@@ -1,27 +1,16 @@
 /*
-Problem: 203. Remove Linked List Elements
-Approach: Optimal - Iterative Deletion Using Pointers
+Problem: 83. Remove Duplicates from Sorted List
+Approach: Optimal - In-place Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
-var removeElements = function(head, val) {
-    if (!head) {
-        return null;
-    }
-
-    while (head && head.val === val) {
-        head = head.next;
-    }
-
+var deleteDuplicates = function(head) {
     let temp = head;
-    let prev = null;
 
-    while (temp) {
-        if (temp.val === val) {
-            prev.next = prev.next.next;
-        } else {
-            prev = temp;
+    while (temp && temp.next) {
+        while (temp.next && temp.val === temp.next.val) {
+            temp.next = temp.next.next;
         }
 
         temp = temp.next;

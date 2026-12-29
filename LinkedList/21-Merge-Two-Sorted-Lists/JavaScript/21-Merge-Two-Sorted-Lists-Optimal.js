@@ -1,29 +1,34 @@
 /*
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
-Time: O(n)
+Problem: 21. Merge Two Sorted Lists
+Approach: Optimal - Two Pointers and Dummy Node
+Time: O(n + m)
 Space: O(1)
 */
 
-var removeNthFromEnd = function(head, n) {
-    let fast = head;
+var mergeTwoLists = function(list1, list2) {
+    let t1 = list1;
+    let t2 = list2;
 
-    for (let i = 0; i < n; i++) {
-        fast = fast.next;
+    let dummy = new ListNode(-1);
+    let temp = dummy;
+
+    while (t1 && t2) {
+        if (t1.val <= t2.val) {
+            temp.next = t1;
+            t1 = t1.next;
+        } else {
+            temp.next = t2;
+            t2 = t2.next;
+        }
+
+        temp = temp.next;
     }
 
-    if (!fast) {
-        return head.next;
+    if (t1) {
+        temp.next = t1;
+    } else {
+        temp.next = t2;
     }
 
-    let slow = head;
-
-    while (fast.next) {
-        slow = slow.next;
-        fast = fast.next;
-    }
-
-    slow.next = slow.next.next;
-
-    return head;
+    return dummy.next;
 };

@@ -1,7 +1,7 @@
 """
-Problem: 19. Remove Nth Node From End of List
-Approach: Optimal - Fast and Slow Pointers
-Time: O(n)
+Problem: 21. Merge Two Sorted Lists
+Approach: Optimal - Two Pointers and Dummy Node
+Time: O(n + m)
 Space: O(1)
 """
 class ListNode:
@@ -9,21 +9,27 @@ class ListNode:
         self.val = val
         self.next = next
 class Solution:
-    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
-        fast = head
+    def mergeTwoLists(self, list1: ListNode | None,
+                      list2: ListNode | None) -> ListNode | None:
+        t1 = list1
+        t2 = list2
 
-        for i in range(n):
-            fast = fast.next
+        dummy = ListNode(-1)
+        temp = dummy
 
-        if not fast:
-            return head.next
+        while t1 and t2:
+            if t1.val <= t2.val:
+                temp.next = t1
+                t1 = t1.next
+            else:
+                temp.next = t2
+                t2 = t2.next
 
-        slow = head
+            temp = temp.next
 
-        while fast.next:
-            slow = slow.next
-            fast = fast.next
+        if t1:
+            temp.next = t1
+        else:
+            temp.next = t2
 
-        slow.next = slow.next.next
-
-        return head
+        return dummy.next

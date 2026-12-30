@@ -1,66 +1,26 @@
 """
-Problem: Reverse Linked List in Groups
-Approach: Optimal - Group Reversal and Pointer Manipulation
-Time: O(n)
+Problem: Rotate Linked List
+Approach: Brute Force - Repeated Left Rotation
+Time: O(n + k)
 Space: O(1)
 """
 
 class Solution:
-    def reverseKGroup(self, head, k):
+    def rotate(self, head, k):
+        if not head or not head.next or not k:
+            return head
 
-        def reverse(head):
-            curr = head
-            prev = None
+        tail = head
 
-            while curr:
-                nextNode = curr.next
-                curr.next = prev
-                prev = curr
-                curr = nextNode
+        while tail.next:
+            tail = tail.next
 
-            return prev
-
-        def findKth(head, k):
-            cnt = 0
+        for _ in range(k):
             temp = head
+            head = head.next
 
-            while temp:
-                cnt += 1
-
-                if cnt == k:
-                    return temp
-
-                temp = temp.next
-
-            return None
-
-        temp = head
-        prevNode = None
-
-        while temp:
-            kthNode = findKth(temp, k)
-
-            if not kthNode:
-                newHead = reverse(temp)
-
-                if prevNode:
-                    prevNode.next = newHead
-                else:
-                    head = newHead
-
-                break
-
-            nextNode = kthNode.next
-            kthNode.next = None
-
-            reverse(temp)
-
-            if temp == head:
-                head = kthNode
-            else:
-                prevNode.next = kthNode
-
-            prevNode = temp
-            temp = nextNode
+            temp.next = None
+            tail.next = temp
+            tail = temp
 
         return head

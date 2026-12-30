@@ -1,31 +1,70 @@
 /*
-Problem: 82. Remove Duplicates from Sorted List II
-Approach: Optimal - Dummy Node and Pointer Manipulation
+Problem: 25. Reverse Nodes in k-Group
+Approach: Optimal - Group Reversal and Pointer Manipulation
 Time: O(n)
 Space: O(1)
 */
 
-var deleteDuplicates = function(head) {
-    let dummy = new ListNode(0);
-    dummy.next = head;
+var reverseKGroup = function(head, k) {
 
-    let temp = head;
-    let prev = dummy;
+    function reverse(head) {
+        let curr = head;
+        let prev = null;
 
-    while (temp && temp.next) {
-        if (temp.val === temp.next.val) {
-            while (temp.next && temp.val === temp.next.val) {
-                temp = temp.next;
-            }
-
-            prev.next = temp.next;
-
-        } else {
-            prev = temp;
+        while (curr) {
+            let nextNode = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = nextNode;
         }
 
-        temp = temp.next;
+        return prev;
     }
 
-    return dummy.next;
+    function findKth(head, k) {
+        let cnt = 0;
+        let temp = head;
+
+        while (temp) {
+            cnt++;
+
+            if (cnt === k) {
+                return temp;
+            }
+
+            temp = temp.next;
+        }
+
+        return null;
+    }
+
+    let temp = head;
+    let prevNode = null;
+
+    while (temp) {
+        let kthNode = findKth(temp, k);
+
+        if (!kthNode) {
+            if (prevNode) {
+                prevNode.next = temp;
+            }
+            break;
+        }
+
+        let nextNode = kthNode.next;
+        kthNode.next = null;
+
+        reverse(temp);
+
+        if (temp === head) {
+            head = kthNode;
+        } else {
+            prevNode.next = kthNode;
+        }
+
+        prevNode = temp;
+        temp = nextNode;
+    }
+
+    return head;
 };

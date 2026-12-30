@@ -1,70 +1,50 @@
 /*
-Problem: 25. Reverse Nodes in k-Group
-Approach: Optimal - Group Reversal and Pointer Manipulation
+Problem: 61. Rotate List
+Approach: Optimal - Circular Linked List
 Time: O(n)
 Space: O(1)
 */
 
-var reverseKGroup = function(head, k) {
-
-    function reverse(head) {
-        let curr = head;
-        let prev = null;
-
-        while (curr) {
-            let nextNode = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = nextNode;
-        }
-
-        return prev;
+var rotateRight = function(head, k) {
+    if (!head || !head.next || !k) {
+        return head;
     }
 
+    let length = 1;
+    let tail = head;
+
+    while (tail.next) {
+        length++;
+        tail = tail.next;
+    }
+
+    if (k % length === 0) {
+        return head;
+    }
+
+    k = k % length;
+    tail.next = head;
+
     function findKth(head, k) {
-        let cnt = 0;
+        let cnt = 1;
         let temp = head;
 
         while (temp) {
-            cnt++;
-
             if (cnt === k) {
                 return temp;
             }
 
+            cnt++;
             temp = temp.next;
         }
 
         return null;
     }
 
-    let temp = head;
-    let prevNode = null;
+    let newLastNode = findKth(head, length - k);
 
-    while (temp) {
-        let kthNode = findKth(temp, k);
-
-        if (!kthNode) {
-            if (prevNode) {
-                prevNode.next = temp;
-            }
-            break;
-        }
-
-        let nextNode = kthNode.next;
-        kthNode.next = null;
-
-        reverse(temp);
-
-        if (temp === head) {
-            head = kthNode;
-        } else {
-            prevNode.next = kthNode;
-        }
-
-        prevNode = temp;
-        temp = nextNode;
-    }
+    head = newLastNode.next;
+    newLastNode.next = null;
 
     return head;
 };

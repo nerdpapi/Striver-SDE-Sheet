@@ -1,75 +1,29 @@
 /*
-Problem: Reverse Linked List in Groups
-Approach: Optimal - Group Reversal and Pointer Manipulation
-Time: O(n)
+Problem: Rotate Linked List
+Approach: Brute Force - Repeated Left Rotation
+Time: O(n + k)
 Space: O(1)
 */
 
 class Solution {
-    reverseKGroup(head, k) {
-
-        function reverse(head) {
-            let curr = head;
-            let prev = null;
-
-            while (curr) {
-                let nextNode = curr.next;
-                curr.next = prev;
-                prev = curr;
-                curr = nextNode;
-            }
-
-            return prev;
+    rotate(head, k) {
+        if (!head || !head.next || !k) {
+            return head;
         }
 
-        function findKth(head, k) {
-            let cnt = 0;
+        let tail = head;
+
+        while (tail.next) {
+            tail = tail.next;
+        }
+
+        for (let i = 0; i < k; i++) {
             let temp = head;
+            head = head.next;
 
-            while (temp) {
-                cnt++;
-
-                if (cnt === k) {
-                    return temp;
-                }
-
-                temp = temp.next;
-            }
-
-            return null;
-        }
-
-        let temp = head;
-        let prevNode = null;
-
-        while (temp) {
-            let kthNode = findKth(temp, k);
-
-            if (!kthNode) {
-                let newHead = reverse(temp);
-
-                if (prevNode) {
-                    prevNode.next = newHead;
-                } else {
-                    head = newHead;
-                }
-
-                break;
-            }
-
-            let nextNode = kthNode.next;
-            kthNode.next = null;
-
-            reverse(temp);
-
-            if (temp === head) {
-                head = kthNode;
-            } else {
-                prevNode.next = kthNode;
-            }
-
-            prevNode = temp;
-            temp = nextNode;
+            temp.next = null;
+            tail.next = temp;
+            tail = temp;
         }
 
         return head;

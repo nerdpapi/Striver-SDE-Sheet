@@ -1,24 +1,48 @@
 """
-Problem: 206. Reverse Linked List
-Approach: Optimal - Recursive Backtracking
-Time: O(n)
-Space: O(n) - Recursion Stack
+Problem: Flatten Linked List
+Approach: Recursive Merging and Pointer Manipulation
+Time: O(N * k) worst case
+Space: O(k) - Recursion Stack
 """
-
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+        self.bottom = None
 
 class Solution:
-    def reverseList(self, head: ListNode | None) -> ListNode | None:
+    def flatten(self, head):
+
+        def merge(list1, list2):
+            dummy = Node(-1)
+            temp = dummy
+
+            t1 = list1
+            t2 = list2
+
+            while t1 and t2:
+                if t1.data <= t2.data:
+                    temp.bottom = t1
+                    t1 = t1.bottom
+                else:
+                    temp.bottom = t2
+                    t2 = t2.bottom
+
+                temp = temp.bottom
+                temp.next = None
+
+            if t1:
+                temp.bottom = t1
+            else:
+                temp.bottom = t2
+
+            return dummy.bottom
+
         if not head or not head.next:
             return head
 
-        newHead = self.reverseList(head.next)
+        merged = self.flatten(head.next)
 
-        front = head.next
-        front.next = head
         head.next = None
 
-        return newHead
+        return merge(head, merged)

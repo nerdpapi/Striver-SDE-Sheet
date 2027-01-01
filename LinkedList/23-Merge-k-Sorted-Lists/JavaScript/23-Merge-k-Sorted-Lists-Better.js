@@ -1,29 +1,47 @@
 /*
-Problem: 160. Intersection of Two Linked Lists
-Approach: Better - Hashing Using Set
-Time: O(m + n)
-Space: O(m)
+Problem: 23. Merge k Sorted Lists
+Approach: Better - Sequential Merging
+Time: O(k + N * k)
+Space: O(1)
 */
 
-var getIntersectionNode = function(headA, headB) {
-    let empty_set = new Set();
-
-    let temp1 = headA;
-
-    while (temp1) {
-        empty_set.add(temp1);
-        temp1 = temp1.next;
+var mergeKLists = function(lists) {
+    if (lists.length === 0) {
+        return null;
     }
 
-    let temp2 = headB;
+    function merge(list1, list2) {
+        let t1 = list1;
+        let t2 = list2;
+        let dummy = new ListNode(-1);
+        let temp = dummy;
 
-    while (temp2) {
-        if (empty_set.has(temp2)) {
-            return temp2;
+        while (t1 && t2) {
+            if (t1.val <= t2.val) {
+                temp.next = t1;
+                t1 = t1.next;
+            } else {
+                temp.next = t2;
+                t2 = t2.next;
+            }
+
+            temp = temp.next;
         }
 
-        temp2 = temp2.next;
+        if (t1) {
+            temp.next = t1;
+        } else {
+            temp.next = t2;
+        }
+
+        return dummy.next;
     }
 
-    return null;
+    let head = lists[0];
+
+    for (let i = 1; i < lists.length; i++) {
+        head = merge(head, lists[i]);
+    }
+
+    return head;
 };

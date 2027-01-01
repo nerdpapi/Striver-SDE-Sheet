@@ -4,6 +4,10 @@ Approach: Better - Sequential Merging
 Time: O(k + N * k)
 Space: O(1)
 """
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
 
 class Solution:
     def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:

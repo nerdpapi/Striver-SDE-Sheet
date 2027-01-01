@@ -1,30 +1,41 @@
 """
-Problem: 160. Intersection of Two Linked Lists
-Approach: Better - Hashing Using Set
-Time: O(m + n)
-Space: O(m)
+Problem: 23. Merge k Sorted Lists
+Approach: Better - Sequential Merging
+Time: O(k + N * k)
+Space: O(1)
 """
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
 
 class Solution:
-    def getIntersectionNode(self, headA: ListNode, headB: ListNode):
-        empty_set = set()
+    def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
+        if not lists:
+            return None
 
-        temp1 = headA
+        def merge(list1, list2):
+            t1 = list1
+            t2 = list2
+            dummy = ListNode(-1)
+            temp = dummy
 
-        while temp1:
-            empty_set.add(temp1)
-            temp1 = temp1.next
+            while t1 and t2:
+                if t1.val <= t2.val:
+                    temp.next = t1
+                    t1 = t1.next
+                else:
+                    temp.next = t2
+                    t2 = t2.next
 
-        temp2 = headB
+                temp = temp.next
 
-        while temp2:
-            if temp2 in empty_set:
-                return temp2
+            if t1:
+                temp.next = t1
+            else:
+                temp.next = t2
 
-            temp2 = temp2.next
+            return dummy.next
 
-        return None
+        head = lists[0]
+
+        for i in range(1, len(lists)):
+            head = merge(head, lists[i])
+
+        return head

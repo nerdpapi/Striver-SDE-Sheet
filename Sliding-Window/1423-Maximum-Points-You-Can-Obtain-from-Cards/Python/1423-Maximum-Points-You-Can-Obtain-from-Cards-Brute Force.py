@@ -1,32 +1,25 @@
 """
-Problem: Longest Substring With At Most K Distinct Characters
-Approach: Sliding Window + Frequency Map
-
-Time Complexity: O(n)
-Space Complexity: O(k)
+Problem: 1423. Maximum Points You Can Obtain from Cards
+Approach: Brute Force
+Time Complexity: O(k²)
+Space Complexity: O(1)
 """
 
 class Solution:
-    def longestKSubstr(self, s: str, k: int) -> int:
-        l = 0
-        r = 0
-        freq_map = {}
-        max_len = 0
+    def maxScore(self, cardPoints: list[int], k: int) -> int:
+        n = len(cardPoints)
+        maxSum = 0
 
-        while r < len(s):
-            freq_map[s[r]] = freq_map.get(s[r], 0) + 1
+        for leftCount in range(k + 1):
+            rightCount = k - leftCount
+            total = 0
 
-            while len(freq_map) > k:
-                freq_map[s[l]] -= 1
+            for i in range(leftCount):
+                total += cardPoints[i]
 
-                if freq_map[s[l]] == 0:
-                    del freq_map[s[l]]
+            for i in range(n - rightCount, n):
+                total += cardPoints[i]
 
-                l += 1
+            maxSum = max(maxSum, total)
 
-            if len(freq_map) <= k:
-                max_len = max(max_len, r - l + 1)
-
-            r += 1
-
-        return max_len if max_len > 0 else -1
+        return maxSum

@@ -1,42 +1,35 @@
 """
-Problem: 160. Intersection of Two Linked Lists
-Approach: Optimal - Length Difference and Pointer Alignment
-Time: O(m + n)
-Space: O(1)
+Problem: 23. Merge k Sorted Lists
+Approach: Optimal - Min Heap (Priority Queue)
+Time: O(k + N log k) for k >= 2
+Space: O(k)
 """
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
 
+import heapq
+
 class Solution:
-    def getIntersectionNode(self, headA: ListNode, headB: ListNode):
-        t1 = headA
-        t2 = headB
+    def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
 
-        n1 = 0
-        n2 = 0
+        minheap = []
 
-        while t1:
-            n1 += 1
-            t1 = t1.next
+        for i in range(len(lists)):
+            if lists[i]:
+                heapq.heappush(minheap, (lists[i].val, i, lists[i]))
 
-        while t2:
-            n2 += 1
-            t2 = t2.next
+        dummy = ListNode(-1)
+        temp = dummy
 
-        def intPoint(t1, t2, d):
-            while d:
-                d -= 1
-                t2 = t2.next
+        while minheap:
+            v, i, node = heapq.heappop(minheap)
 
-            while t1 != t2:
-                t1 = t1.next
-                t2 = t2.next
+            temp.next = node
+            temp = node
 
-            return t1
+            if node.next:
+                heapq.heappush(minheap, (node.next.val, i, node.next))
 
-        if n1 < n2:
-            return intPoint(headA, headB, n2 - n1)
-        else:
-            return intPoint(headB, headA, n1 - n2)
+        return dummy.next

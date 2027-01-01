@@ -1,44 +1,32 @@
 /*
-Problem: 160. Intersection of Two Linked Lists
-Approach: Optimal - Length Difference and Pointer Alignment
-Time: O(m + n)
-Space: O(1)
+Problem: 23. Merge k Sorted Lists
+Approach: Optimal - Min Heap (Priority Queue)
+Time: O(k + N log k) for k >= 2
+Space: O(k)
 */
 
-var getIntersectionNode = function(headA, headB) {
-    let t1 = headA;
-    let t2 = headB;
+var mergeKLists = function(lists) {
+    let minheap = new MinPriorityQueue(node => node.val);
 
-    let n1 = 0;
-    let n2 = 0;
-
-    while (t1) {
-        n1++;
-        t1 = t1.next;
-    }
-
-    while (t2) {
-        n2++;
-        t2 = t2.next;
-    }
-
-    function intPoint(t1, t2, d) {
-        while (d) {
-            d--;
-            t2 = t2.next;
+    for (let i = 0; i < lists.length; i++) {
+        if (lists[i]) {
+            minheap.enqueue(lists[i]);
         }
+    }
 
-        while (t1 !== t2) {
-            t1 = t1.next;
-            t2 = t2.next;
+    let dummy = new ListNode(-1);
+    let temp = dummy;
+
+    while (!minheap.isEmpty()) {
+        let node = minheap.dequeue();
+
+        temp.next = node;
+        temp = node;
+
+        if (node.next) {
+            minheap.enqueue(node.next);
         }
-
-        return t1;
     }
 
-    if (n1 < n2) {
-        return intPoint(headA, headB, n2 - n1);
-    } else {
-        return intPoint(headB, headA, n1 - n2);
-    }
+    return dummy.next;
 };
